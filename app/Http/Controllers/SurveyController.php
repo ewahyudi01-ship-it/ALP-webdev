@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Survey;
 use App\Models\Vote;
+use App\Models\PromoBanner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -14,8 +15,11 @@ class SurveyController extends Controller
         $surveys = Survey::withCount('votes')->get();
         $totalVotes = Vote::count();
         $sudahVote = Auth::check() ? Vote::where('user_id', Auth::id())->exists() : false;
+        $promoBanners = PromoBanner::all();
 
-        return view('survei.index', compact('surveys', 'totalVotes', 'sudahVote'));
+        $surveyBanner = $promoBanners->where('posisi', 'survei')->first();
+
+        return view('survei.index', compact('surveys', 'totalVotes', 'sudahVote','surveyBanner'));
     }
 
     public function vote(Survey $survey)

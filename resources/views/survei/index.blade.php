@@ -4,8 +4,8 @@
     @include('shared.navbar')
 
     <div class="w-full h-64 lg:h-80 bg-indigo-400 overflow-hidden">
-        @if($surveyBanner && $surveyBanner->image)
-            <img src="{{ asset('storage/' . $surveyBanner->image) }}" class="w-full h-full object-cover" alt="Banner Survei">
+        @if($surveyBanner?->image)
+            <img src="{{ asset('storage/' . $surveyBanner?->image) }}" class="w-full h-full object-cover" alt="Banner Survei">
         @endif
     </div>
 
