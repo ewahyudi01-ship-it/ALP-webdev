@@ -4,16 +4,16 @@
     @include('shared.navbar')
 
     {{-- 1. Hero Banner --}}
-    <header class="relative w-full h-[70vh] lg:h-[80vh] overflow-hidden bg-neutral-100">
+    <header class="relative w-full h-[70vh] lg:h-[100vh] overflow-hidden bg-neutral-100">
         @if($heroBanners?->image)
             <img src="{{ asset('storage/' . $heroBanners?->image) }}" class="w-full h-full object-cover" alt="Hero Banner">
         @endif
-        <div class="absolute inset-0 bg-white/10 flex items-center">
+        <div class="absolute inset-0 flex items-center">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full hero-text">
-                <h1 class="text-3xl lg:text-5xl font-bold leading-tight max-w-xl text-neutral-900">
-                    Siap, untuk meningkatkan kebutuhan tampilan mu
+                <h1 class="text-3xl lg:text-6xl font-bold leading-tight max-w-xl text-neutral-100">
+                    Siap, untuk meningkatkan kebutuhan tampilan mu?
                 </h1>
-                <p class="mt-3 text-sm lg:text-base text-neutral-700">Dengan pakaian yang memukau</p>
+                <p class="mt-3 text-sm lg:text-base text-neutral-300">Dengan pakaian yang memukau</p>
                 <a href="{{ route('shop-route') }}" class="inline-block mt-6 px-6 py-2.5 bg-neutral-900 text-white text-xs font-medium rounded-full hover:bg-neutral-700 transition">
                     Belanja Sekarang
                 </a>

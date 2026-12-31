@@ -12,24 +12,28 @@
         {{-- Hero Banner --}}
         <section class="space-y-4">
             <h2 class="text-lg font-bold">1. Hero Banner (Atas Halaman Utama)</h2>
-            <form action="{{ route('store-hero-banner') }}" method="POST" enctype="multipart/form-data" class="flex flex-wrap gap-3 items-center">
+            <form action="{{ $heroBanners->isNotEmpty() ? route('update-hero-banner', $heroBanners->first()->id) : route('store-hero-banner') }}" method="POST" enctype="multipart/form-data" class="flex flex-wrap gap-3 items-center">
                 @csrf
                 <input type="file" name="image" accept="image/*" required class="text-xs border border-neutral-300 rounded-lg p-1.5">
-                <button type="submit" class="px-5 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold">Upload Hero Banner</button>
+                <button type="submit" class="px-5 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold" 
+                    onclick="return confirm('Are you sure want to update the banner?')">Upload Hero Banner</button>
                     @error('image')
                         <p class="mt-2 text-sm font-medium text-red-400 z-10">
                             {{ $message }}
                         </p>
                     @enderror
             </form>
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($heroBanners as $hb)
                     <div class="border border-neutral-200 rounded-xl p-3 space-y-2">
+                        @if ($hb?->image)
                         <img src="{{ asset('storage/' . $hb->image) }}" class="w-full h-36 object-cover rounded-lg">
                         <form action="{{ route('delete-hero-banner', $hb->id) }}" method="POST">
                             @csrf
                             <button type="submit" class="text-xs text-red-600 hover:underline">Hapus</button>
                         </form>
+                        @endif
                     </div>
                 @endforeach
             </div>
