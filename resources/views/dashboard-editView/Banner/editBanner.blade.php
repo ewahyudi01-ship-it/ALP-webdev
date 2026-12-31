@@ -16,6 +16,11 @@
                 @csrf
                 <input type="file" name="image" accept="image/*" required class="text-xs border border-neutral-300 rounded-lg p-1.5">
                 <button type="submit" class="px-5 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold">Upload Hero Banner</button>
+                    @error('image')
+                        <p class="mt-2 text-sm font-medium text-red-400 z-10">
+                            {{ $message }}
+                        </p>
+                    @enderror
             </form>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($heroBanners as $hb)
@@ -43,15 +48,21 @@
                 </select>
                 <input type="file" name="image" accept="image/*" required class="text-xs border border-neutral-300 rounded-lg p-1.5">
                 <button type="submit" class="px-5 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold">Upload Promo Banner</button>
+                    @error('image')
+                        <p class="mt-2 text-sm font-medium text-red-400 z-10">
+                            {{ $message }}
+                        </p>
+                    @enderror
             </form>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($promoBanners as $pb)
                     <div class="border border-neutral-200 rounded-xl p-3 space-y-2">
                         <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase bg-neutral-100 rounded">{{ $pb->posisi }}</span>
-                        <img src="{{ asset('storage/' . $pb->image) }}" class="w-full h-36 object-cover rounded-lg">
+                        <img src="{{ asset('storage/' . $pb->image) }}" required class="w-full h-36 object-cover rounded-lg">
                         <form action="{{ route('delete-promo-banner', $pb->id) }}" method="POST">
                             @csrf
                             <button type="submit" class="text-xs text-red-600 hover:underline">Hapus</button>
+
                         </form>
                     </div>
                 @endforeach

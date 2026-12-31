@@ -49,7 +49,7 @@
 
         {{-- 3. Banner Butuh Kaos + Produk Kaos --}}
         <section class="fade-section space-y-8">
-            <div class="relative w-full h-64 lg:h-80 rounded-2xl overflow-hidden bg-neutral-200 flex items-center px-8 lg:px-14">
+            <div class="relative w-full h-64 lg:h-180 rounded-2xl overflow-hidden bg-neutral-200 flex items-center px-8 lg:px-14">
                 @if($kaosBanner?->image)
                     <img src="{{ asset('storage/' . $kaosBanner?->image) }}" class="absolute inset-0 w-full h-full object-cover" alt="Banner Kaos">
                 @endif
@@ -72,7 +72,7 @@
 
         {{-- 4. Banner Celana Panjang + Produk Celana --}}
         <section class="fade-section space-y-8">
-            <div class="relative w-full h-64 lg:h-80 rounded-2xl overflow-hidden bg-orange-100 flex items-center px-8 lg:px-14">
+            <div class="relative w-full h-64 lg:h-180 rounded-2xl overflow-hidden bg-orange-100 flex items-center px-8 lg:px-14">
                 @if($celanaBanner && $celanaBanner->image)
                     <img src="{{ asset('storage/' . $celanaBanner->image) }}" class="absolute inset-0 w-full h-full object-cover" alt="Banner Celana">
                 @endif
@@ -95,7 +95,7 @@
 
         {{-- 5. Banner Rok + Produk Rok --}}
         <section class="fade-section space-y-8">
-            <div class="relative w-full h-64 lg:h-80 rounded-2xl overflow-hidden bg-sky-100 flex items-center px-8 lg:px-14">
+            <div class="relative w-full h-64 lg:h-180 rounded-2xl overflow-hidden bg-sky-100 flex items-center px-8 lg:px-14">
                 @if($rokBanner && $rokBanner->image)
                     <img src="{{ asset('storage/' . $rokBanner->image) }}" class="absolute inset-0 w-full h-full object-cover" alt="Banner Rok">
                 @endif
